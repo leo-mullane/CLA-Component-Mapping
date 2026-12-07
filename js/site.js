@@ -20,6 +20,23 @@
   document.querySelectorAll('[data-layout]').forEach(function(b){b.addEventListener('click',function(){setLayout(b.dataset.layout);});});
   setView(store.get('cmap-view')||'ab'); setLayout(store.get('cmap-layout')||'side');
 
+
+  // Annotations toggle
+  var at=document.querySelector('[data-annos]');
+  function setAnnos(on){body.classList.toggle('annos-on',on);at.setAttribute('aria-pressed',on?'true':'false');store.set('cmap-annos',on?'1':'0');}
+  at.addEventListener('click',function(){setAnnos(!body.classList.contains('annos-on'));});
+  setAnnos(store.get('cmap-annos')!=='0');
+  // Link markers on images with their notes
+  function hl(key,on){
+    document.querySelectorAll('[data-pin="'+key+'"],[data-note="'+key+'"]').forEach(function(el){el.classList.toggle('hl',on);});
+  }
+  ['mouseover','mouseout','focusin','focusout'].forEach(function(ev){
+    document.addEventListener(ev,function(e){
+      var t=e.target.closest&&e.target.closest('[data-pin],[data-note]'); if(!t) return;
+      hl(t.dataset.pin||t.dataset.note, ev==='mouseover'||ev==='focusin');
+    });
+  });
+
   // Routing
   function show(id,focus){
     if(ids.indexOf(id)<0) id='overview';
@@ -60,7 +77,9 @@
   var lb=document.querySelector('[data-lb]'),li=lb.querySelector('[data-lbimg]'),cap=lb.querySelector('[data-lbcap]'),fit=lb.querySelector('[data-lbfit]'),last=null;
   function openLb(btn){
     last=btn; li.src=btn.dataset.zoom; li.alt=btn.querySelector('img').alt;
-    var fc=btn.parentNode.querySelector('figcaption'); var pane=btn.closest('.pane');
+    var fig=btn.closest('figure'); var fc=fig.querySelector('figcaption'); var wrap=lb.querySelector('[data-lbwrap]');
+    wrap.querySelectorAll('.pin').forEach(function(p){p.remove();});
+    btn.parentNode.querySelectorAll('.pin').forEach(function(p){wrap.appendChild(p.cloneNode(true));}); var pane=btn.closest('.pane');
     cap.textContent=(pane?pane.querySelector('h3').textContent:'')+(fc?' · '+fc.textContent:'');
     lb.classList.remove('actual'); fit.setAttribute('aria-pressed','false'); fit.textContent='Actual size';
     lb.hidden=false; document.documentElement.style.overflow='hidden'; lb.querySelector('[data-lbclose]').focus();
@@ -77,6 +96,7 @@
     var t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||e.altKey||e.ctrlKey||e.metaKey) return;
     if(e.key==='ArrowRight'){step(1);e.preventDefault();}
     else if(e.key==='ArrowLeft'){step(-1);e.preventDefault();}
+    else if(e.key==='a'||e.key==='A')setAnnos(!body.classList.contains('annos-on'));
     else if(e.key==='1')setView('a'); else if(e.key==='2')setView('ab'); else if(e.key==='3')setView('b');
     else if(e.key==='Escape'&&body.classList.contains('menu-open')){body.classList.remove('menu-open');mb.setAttribute('aria-expanded','false');}
   });
