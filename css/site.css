@@ -246,3 +246,13 @@ main:focus,main:focus-visible{outline:none}
   .pin{width:20px;height:20px;font-size:11px}
 }
 @media (max-width:440px){.brand{display:none}.top{padding:0 8px}}
+/* Status set (8 December revision) */
+.status.s-direct{background:#dff1ea;color:#23704f}
+.status.s-adapt{background:#e3eef8;color:#245b93}
+.status.s-decision{background:#fbefd6;color:#8a5a00}
+.status.s-out{background:#ececef;color:#4b5263}
+.stkey{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;max-width:900px}
+.stkey li{display:grid;grid-template-columns:190px 34px 1fr;align-items:center;gap:10px}
+.stkey .status{margin:0;justify-self:start}
+.stkey b{font-size:18px;color:var(--navy)}
+@media (max-width:560px){.stkey li{grid-template-columns:1fr auto}.stkey li span:last-child{grid-column:1/-1}}
