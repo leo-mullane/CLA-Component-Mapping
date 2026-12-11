@@ -265,4 +265,13 @@ main:focus,main:focus-visible{outline:none}
 .dt.fb th:nth-child(1),.dt.fb td:nth-child(1){width:38%}
 .dt.fb th:nth-child(2),.dt.fb td:nth-child(2){width:46%}
 .dt.fb th:nth-child(3),.dt.fb td:nth-child(3){width:16%}
-.dt.fb td:nth-child(1){font-weight:600}
+.dt.fb td:nth-child(1){font-weight:600;white-space:normal}
+.dt.fb td{overflow-wrap:anywhere}
+@media (max-width:760px){
+  .dt.fb,.dt.fb tbody,.dt.fb tr,.dt.fb td{display:block;width:auto!important}
+  .dt.fb thead{display:none}
+  .dt.fb tr{border-bottom:1px solid var(--line);padding:12px 0}
+  .dt.fb td{border:0;padding:4px 0}
+  .dt.fb td:nth-child(3) a{display:inline-block;margin-right:14px}
+  .dt.fb td{overflow-wrap:normal}
+}
