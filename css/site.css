@@ -173,8 +173,8 @@ body.js [data-comp].on{display:block}
 }
 
 /* ===== Annotations, options and decisions (December revision) ===== */
-:root{--c-change:#2f6fb3;--c-keep:#2f8f6b;--c-out:#c2412d;--c-option:#8a5cc2;--c-ask:#d08a00;--c-combine:#2f8f91}
-.t-change{--tc:var(--c-change)}.t-keep{--tc:var(--c-keep)}.t-out{--tc:var(--c-out)}.t-option{--tc:var(--c-option)}.t-ask{--tc:var(--c-ask)}.t-combine{--tc:var(--c-combine)}
+:root{--c-change:#2f6fb3;--c-keep:#2f8f6b;--c-out:#c2412d;--c-option:#8a5cc2;--c-ask:#d08a00;--c-combine:#2f8f91;--c-agreed:#1d6e70;--c-scope:#7a3e9d}
+.t-agreed{--tc:var(--c-agreed)}.t-scope{--tc:var(--c-scope)}.t-change{--tc:var(--c-change)}.t-keep{--tc:var(--c-keep)}.t-out{--tc:var(--c-out)}.t-option{--tc:var(--c-option)}.t-ask{--tc:var(--c-ask)}.t-combine{--tc:var(--c-combine)}
 .atog{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px 7px 8px;font-weight:700;font-size:14px;color:var(--navy);cursor:pointer;min-height:36px}
 .atog .sw{width:30px;height:18px;border-radius:999px;background:#c9cfda;position:relative;transition:background .15s}
 .atog .sw::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -275,3 +275,16 @@ main:focus,main:focus-visible{outline:none}
   .dt.fb td:nth-child(3) a{display:inline-block;margin-right:14px}
   .dt.fb td{overflow-wrap:normal}
 }
+
+/* Review of 11 December: statuses and decision tables */
+.status.s-confirmed{background:#d6efe6;color:#14563b}
+.status.s-pending{background:#fde3c3;color:#8a4a00}
+.status.s-mockup{background:#dfe9fb;color:#1f4f9a}
+.status.s-scope{background:#efe2f7;color:#5f2c80}
+.dnote{max-width:900px;margin:-4px 0 14px;font-size:15px;color:#4b5263}
+.dt.rv td:first-child,.dt.os td:first-child,.dt.ad td:first-child{white-space:normal;min-width:150px}
+.dt.rv td:nth-child(2){min-width:320px}
+.dt.pl{table-layout:fixed;width:100%}
+.dt.pl th:nth-child(1){width:18%}.dt.pl th:nth-child(2){width:32%}.dt.pl th:nth-child(3){width:36%}.dt.pl th:nth-child(4){width:14%}
+.dt.pl td:first-child{white-space:normal}
+@media (max-width:760px){.dt.pl,.dt.pl tbody,.dt.pl tr,.dt.pl td{display:block;width:auto!important}.dt.pl thead{display:none}.dt.pl tr{border-bottom:1px solid var(--line);padding:12px 0}.dt.pl td{border:0;padding:4px 0}}
